@@ -1,0 +1,10 @@
+version: 1
+stacks:
+  lab:
+    grafana:
+      server: http://127.0.0.1:3300
+      org-id: 1
+contexts:
+  lab:
+    stack: lab
+current-context: lab

@@ -1,0 +1,11 @@
+{
+  "headers": { "X-Lab-Marker": "sample" },
+  "query": { "label": "alpha" },
+  "body": { "count": 2, "enabled": true },
+  "expectedJson": {
+    "label": "alpha",
+    "marker": "sample",
+    "contentType": "application/json",
+    "body": { "count": 2, "enabled": true }
+  }
+}

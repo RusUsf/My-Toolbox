@@ -1,0 +1,17 @@
+
+# Visual Studio cache
+.vs/
+
+# Local credentials
+/Secrets/
+
+# Build output, restored dependencies and test results. Files already tracked stay tracked.
+**/bin/
+**/obj/
+**/node_modules/
+**/TestResults/
+**/test-results/
+
+# Disposable lab evidence (may contain environment metadata)
+**/output/
+**/artifacts/

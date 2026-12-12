@@ -1,0 +1,102 @@
+name: automation-tools-docker-flow
+
+x-service: &service
+  image: node:22.24.0-alpine3.24
+  init: true
+  read_only: true
+  restart: "no"
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp
+  networks:
+    - application
+
+services:
+  de-store:
+    <<: *service
+    command: ["node", "/app/de-store.mjs"]
+    environment:
+      PORT: "43180"
+      DATA_PATH: /data/orders.json
+      SEED_PATH: /seed/orders.json
+    volumes:
+      - ./services:/app:ro
+      - ./seed:/seed:ro
+      - de-data:/data
+    expose: ["43180"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:43180/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 2s
+
+  data-api:
+    <<: *service
+    command: ["node", "/app/data-api.mjs"]
+    environment:
+      PORT: "43182"
+      DE_STORE_URL: http://de-store:43180
+    volumes:
+      - ./services:/app:ro
+    expose: ["43182"]
+    depends_on:
+      de-store:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:43182/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 2s
+
+  app-api:
+    <<: *service
+    command: ["node", "/app/app-api.mjs"]
+    environment:
+      PORT: "43183"
+      DATA_API_URL: http://data-api:43182
+    volumes:
+      - ./services:/app:ro
+    expose: ["43183"]
+    depends_on:
+      data-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:43183/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 2s
+
+  web-edge:
+    <<: *service
+    command: ["node", "/app/web-edge.mjs"]
+    environment:
+      PORT: "43184"
+      APP_API_URL: http://app-api:43183
+    volumes:
+      - ./services:/app:ro
+    ports:
+      - "127.0.0.1:43181:43184"
+    networks:
+      - application
+      - edge
+    depends_on:
+      app-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:43184/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+      start_period: 2s
+
+networks:
+  application:
+    internal: true
+  edge: {}
+
+volumes:
+  de-data:

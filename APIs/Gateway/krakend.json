@@ -1,0 +1,60 @@
+{
+  "$schema": "https://www.krakend.io/schema/v3.json",
+  "version": 3,
+  "name": "synthetic-orders-reference",
+  "port": 8080,
+  "endpoints": [
+    {
+      "endpoint": "/v1/orders/{id}",
+      "method": "GET",
+      "input_headers": ["X-Correlation-Id"],
+      "input_query_strings": ["view", "delayMs"],
+      "output_encoding": "json",
+      "timeout": "150ms",
+      "extra_config": {
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "http://127.0.0.1:IDP_PORT/jwks.json",
+          "cache": true,
+          "issuer": "http://127.0.0.1:IDP_PORT",
+          "audience": ["orders-api"],
+          "roles_key": "roles",
+          "roles": ["orders.read"]
+        }
+      },
+      "backend": [
+        {
+          "host": ["http://127.0.0.1:BACKEND_PORT"],
+          "url_pattern": "/orders/{id}",
+          "allow": ["id", "status", "receivedHeaders", "receivedQuery"]
+        }
+      ]
+    },
+    {
+      "endpoint": "/v2/orders/{id}",
+      "method": "GET",
+      "input_headers": ["X-Correlation-Id"],
+      "input_query_strings": ["view", "delayMs"],
+      "output_encoding": "json",
+      "timeout": "150ms",
+      "extra_config": {
+        "auth/validator": {
+          "alg": "RS256",
+          "jwk_url": "http://127.0.0.1:IDP_PORT/jwks.json",
+          "cache": true,
+          "issuer": "http://127.0.0.1:IDP_PORT",
+          "audience": ["orders-api"],
+          "roles_key": "roles",
+          "roles": ["orders.read"]
+        }
+      },
+      "backend": [
+        {
+          "host": ["http://127.0.0.1:BACKEND_PORT"],
+          "url_pattern": "/orders/{id}",
+          "allow": ["id", "status", "displayName", "receivedHeaders", "receivedQuery"]
+        }
+      ]
+    }
+  ]
+}

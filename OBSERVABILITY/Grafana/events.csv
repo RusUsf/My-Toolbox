@@ -1,0 +1,4 @@
+startMs,traceId,service,status,durationMs
+0,demo-42,gateway,200,125
+7,demo-420,api,500,22
+10,demo-42,api,200,110

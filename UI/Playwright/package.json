@@ -1,0 +1,12 @@
+{
+  "name": "order-ui-lab",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "playwright test",
+    "trace": "playwright show-trace"
+  },
+  "devDependencies": { "@playwright/test": "1.66.0" }
+}

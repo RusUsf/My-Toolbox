@@ -1,0 +1,7 @@
+apiVersion: 1
+datasources:
+  - name: Lab
+    type: grafana-testdata-datasource
+    uid: lab-events
+    access: proxy
+    editable: false

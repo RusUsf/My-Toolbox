@@ -1,0 +1,8 @@
+# Hides generated and dependency folders from rg and agent search tools. Git tracking is unaffected.
+**/node_modules/
+**/bin/
+**/obj/
+**/output/
+**/artifacts/
+**/test-results/
+**/TestResults/

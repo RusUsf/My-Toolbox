@@ -1,0 +1,58 @@
+{
+  "uid": "lab-requests",
+  "title": "Request investigation",
+  "schemaVersion": 39,
+  "timezone": "utc",
+  "time": {
+    "from": "2026-01-01T12:00:00Z",
+    "to": "2026-01-01T12:00:01Z"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "table",
+      "title": "Selected request",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 10
+      },
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "lab-events"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "lab-events"
+          },
+          "scenarioId": "csv_content",
+          "csvContent": "startMs,traceId,service,status,durationMs\n0,demo-42,gateway,200,125\n7,demo-420,api,500,22\n10,demo-42,api,200,110"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "filterByValue",
+          "options": {
+            "type": "include",
+            "match": "all",
+            "filters": [
+              {
+                "fieldName": "traceId",
+                "config": {
+                  "id": "equal",
+                  "options": {
+                    "value": "demo-42"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

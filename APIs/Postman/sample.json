@@ -1,0 +1,22 @@
+{
+  "query": { "label": "{{label}}" },
+  "headers": { "X-Lab-Marker": "{{marker}}" },
+  "body": { "enabled": true, "count": 2 },
+  "schema": {
+    "type": "object",
+    "required": ["label", "marker", "body"],
+    "properties": {
+      "label": { "enum": ["alpha", "beta"] },
+      "marker": { "enum": ["from-environment"] },
+      "body": {
+        "type": "object",
+        "required": ["enabled", "count"],
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "count": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  },
+  "maxMs": 5000
+}

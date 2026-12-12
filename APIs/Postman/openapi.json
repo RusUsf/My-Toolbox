@@ -1,0 +1,22 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "CLI fundamentals", "version": "1.0.0" },
+  "paths": {
+    "/ping": {
+      "get": {
+        "summary": "Ping",
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": { "type": "object", "properties": { "ok": { "type": "boolean" } } },
+                "example": { "ok": true }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

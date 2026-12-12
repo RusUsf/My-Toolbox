@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Order details · Local lab</title>
+<style>
+  body { margin: 0; background: #eef3f7; color: #142942; font: 1rem/1.5 system-ui }
+  main { max-width: 34rem; margin: 12vh auto; padding: 2rem; background: white;
+         border-top: 4px solid #127465; box-shadow: 0 8px 30px #18385710 }
+  nav { display: flex; gap: 1rem; flex-wrap: wrap }
+  a { color: #006653 }
+  h1 { margin: 1.5rem 0 .25rem; overflow-wrap: anywhere }
+  [role=alert] { color: #a22216 }
+</style>
+<main>
+  <nav aria-label="Examples">
+    <a href="/orders/order-7">Named order</a>
+    <a href="/orders/order-8">Unnamed order</a>
+    <a href="/orders/order-7?fault=500">Simulate failure</a>
+  </nav>
+  <h1>Order details</h1>
+  <p role="status">Loading…</p>
+  <p role="alert" hidden></p>
+</main>
+<script type="module">
+  const status = document.querySelector('[role=status]');
+  const alert = document.querySelector('[role=alert]');
+  try {
+    const response = await fetch('/api' + location.pathname + location.search);
+    const payload = await response.text();
+    if (!response.ok) throw new Error('Order unavailable (HTTP ' + response.status + ')');
+    const order = JSON.parse(payload);
+    document.querySelector('h1').textContent = order.displayName ?? order.id;
+    status.textContent = order.status;
+  } catch (error) {
+    status.hidden = true;
+    alert.textContent = error instanceof SyntaxError ? 'Invalid order JSON'
+      : error instanceof TypeError ? 'Cannot reach the API' : error.message;
+    alert.hidden = false;
+  }
+</script>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "postman-homelab",
+  "private": true,
+  "dependencies": {
+    "openapi-to-postmanv2": "6.4.6",
+    "postman-cli": "1.97.2"
+  },
+  "scripts": {
+    "test": "node test.mjs",
+    "demo": "node build.mjs --name demo --base http://127.0.0.1:43127 --method POST --path /echo --status 200 --request sample.json --json && postman collection run output/demo.postman_collection.json -e output/demo.postman_environment.json --env-var label=default --env-var marker=from-environment -d rows.json --no-report-events",
+    "start": "node server.mjs",
+    "postman": "postman"
+  }
+}

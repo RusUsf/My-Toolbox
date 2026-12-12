@@ -1,0 +1,26 @@
+{
+  "results": {
+    "A": {
+      "status": 200,
+      "frames": [{
+        "schema": {
+          "refId": "A",
+          "fields": [
+            {"name":"startMs","type":"number"},
+            {"name":"traceId","type":"string"},
+            {"name":"service","type":"string"},
+            {"name":"status","type":"number"},
+            {"name":"durationMs","type":"number"}
+          ]
+        },
+        "data": {"values": [
+          [0,7,10],
+          ["demo-42","demo-420","demo-42"],
+          ["gateway","api","api"],
+          [200,500,200],
+          [125,22,110]
+        ]}
+      }]
+    }
+  }
+}

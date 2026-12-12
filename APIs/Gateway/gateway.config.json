@@ -1,0 +1,29 @@
+{
+  "listenHost": "127.0.0.1",
+  "idpPort": 0,
+  "backendPort": 0,
+  "gatewayPort": 0,
+  "validation": {
+    "algorithm": "RS256",
+    "audience": "orders-api",
+    "requiredPermission": "orders.read"
+  },
+  "routes": [
+    {
+      "path": "/v1/orders/order-7",
+      "backendPath": "/orders/order-7",
+      "input_headers": ["x-correlation-id"],
+      "input_query_strings": ["view", "delayMs"],
+      "response_allowlist": ["id", "status", "receivedHeaders", "receivedQuery"],
+      "timeoutMs": 150
+    },
+    {
+      "path": "/v2/orders/order-7",
+      "backendPath": "/orders/order-7",
+      "input_headers": ["x-correlation-id"],
+      "input_query_strings": ["view", "delayMs"],
+      "response_allowlist": ["id", "status", "displayName", "receivedHeaders", "receivedQuery"],
+      "timeoutMs": 150
+    }
+  ]
+}
