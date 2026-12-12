@@ -15,7 +15,7 @@ pwsh -NoProfile -File ./tests/Test-Examples.ps1
 ./FUNDAMENTALS/Get-Preflight.ps1 -Path (Read-Host 'Absolute target repository path')
 ```
 
-Point the agent at [AGENTS.md](AGENTS.md) as a reference while it works in the target repository.
+At work, use only Cursor or Grok. Point the agent at [AGENTS.md](AGENTS.md) as a reference for the target repository. Leave the shell profile and agent setup unchanged by default.
 
 ## Start here
 
@@ -30,6 +30,7 @@ Expect two events. The gateway took 125 ms and the API took 110 ms. [Investigate
 | I want to… | Start with |
 | --- | --- |
 | Check a checkout for missing tools, runtimes and busy ports | [PowerShell preflight](FUNDAMENTALS/README.md#step-0--read-only-preflight) |
+| Set up my work terminal, shortcuts and optional Cursor launcher | [PowerShell 7 profile](RECIPES/pwsh-profile.md) |
 | Build, configure and test a collection from a spec or route | [Postman CLI home lab](APIs/Postman/README.md) |
 | Run the existing Hospital controllers through Postman | [Hospital lab, CLI and desktop](APIs/Postman/HospitalLab/README.md) |
 | Test a field in the browser and diagnose a failing response | [Standalone Playwright lab](UI/Playwright/README.md) |

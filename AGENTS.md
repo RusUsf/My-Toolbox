@@ -1,5 +1,7 @@
 # Working with this toolkit
 
+**Work machines** Only Cursor and Grok are approved AI tools. Use the existing approved environment. Treat this repo as reference only. Never replicate a personal agent setup or install, configure, authenticate or launch other AI tools. Skip profile edits and agent setup unless explicitly requested for an approved tool or shell feature.
+
 **External-repo reference mode** Treat this playbook as patterns, not gospel. Follow the target repo's instructions. Run Step 0 preflight against its path and inspect entrypoints, dependencies, authentication and CI read-only. Use its native stack, test runner, approved tooling and sandbox. Match UI and CLI scope, check positive and negative cases, and retain sanitized structured evidence. Home-lab dependencies and verification commands apply only to this toolkit.
 
 - Start at [README.md](README.md). Treat the roadmap as planned work. Prefer the native CLI and inspect local help before assuming options exist.

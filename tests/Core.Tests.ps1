@@ -387,6 +387,20 @@ try {
 }
 "PASS task workspace layout, pre-fill, no-overwrite, -Force, recipe preview, Git guard on $($guarded.Count) roots, az seed, redaction and failures"
 
+# Parse every profile example without running setup or loading the profile.
+$profileGuide = Get-Content -LiteralPath ./RECIPES/pwsh-profile.md -Raw
+$profileBlocks = [regex]::Matches($profileGuide, '(?ims)^ *```powershell[ \t]*\r?\n(.*?)^ *```[ \t]*\r?$')
+if (!$profileBlocks.Count -or $profileBlocks.Count -ne [regex]::Matches($profileGuide, '(?im)^ *```powershell\b').Count) {
+    throw 'Missing or unclosed PowerShell block in RECIPES/pwsh-profile.md'
+}
+foreach ($block in $profileBlocks) {
+    $null = [scriptblock]::Create($block.Groups[1].Value)
+    if ($block.Groups[1].Value -match '(?i)\b(claude|copilot|agy|gemini|codex)\b') {
+        throw 'Personal agent setup found in the work profile guide'
+    }
+}
+"PASS profile guide syntax ($($profileBlocks.Count) blocks, parse only)"
+
 # Anti-bloat: AGENTS.md loads on every agent turn and README.md is the router.
 $agentLines = @(Get-Content ./AGENTS.md).Count
 $readmeLines = @(Get-Content ./README.md).Count
