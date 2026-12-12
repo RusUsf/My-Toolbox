@@ -29,6 +29,7 @@ Expect two events. The gateway took 125 ms and the API took 110 ms. [Investigate
 
 | I want to… | Start with |
 | --- | --- |
+| Onboard a work agent, map available access and plan the first task | [New workspace onboarding](RECIPES/new-workspace-onboarding.md) |
 | Check a checkout for missing tools, runtimes and busy ports | [PowerShell preflight](FUNDAMENTALS/README.md#step-0--read-only-preflight) |
 | Set up my work terminal, shortcuts and optional Cursor launcher | [PowerShell 7 profile](RECIPES/pwsh-profile.md) |
 | Build, configure and test a collection from a spec or route | [Postman CLI home lab](APIs/Postman/README.md) |
