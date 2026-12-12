@@ -2,7 +2,38 @@
 
 ## Give Cursor or Grok this prompt
 
-> Follow My-Toolbox/RECIPES/new-workspace-onboarding.md and the target repository's instructions. Inspect the current workspace read-only. Show me where the code, shared knowledge and current task belong. Identify one existing check I can use and any missing access. Stop before changing files, tools or accounts.
+Open your work repository. Adjust the reference path if needed, then copy this prompt.
+
+```text
+I am onboarding into a new engineering environment. Help me set up a simple,
+reusable workspace for agent-assisted development.
+
+My reference repository is at ~/Work/References/My-Toolbox. Read these files first:
+- README.md
+- AGENTS.md
+- RECIPES/new-workspace-onboarding.md
+- RECIPES/ado-task-workflow.md
+
+Use these recipes as patterns. Follow my employer's policies, the target
+repository's instructions and the team's existing conventions.
+
+Start with local, read-only discovery in the current work workspace.
+1. Identify the relevant repositories and where the current task belongs.
+2. Identify available development tools, runtimes and dependencies.
+3. Find existing build, test and debugging procedures.
+4. Report which access is verified, unknown or blocked based on local evidence.
+5. Suggest where to keep shared knowledge and task folders outside Git.
+6. Find existing automation or test harnesses we can reuse.
+7. Recommend the smallest useful next step, including one check and its expected result.
+
+Only Cursor and Grok are approved AI tools. Do not install tools, configure
+agents, change my profile, write files or contact remote services.
+Keep workplace information in the approved work environment. Never write it
+into My-Toolbox.
+
+Keep the plan simple. Add tooling only when a real task calls for it.
+Report your findings and recommendations in chat, then stop.
+```
 
 ## Reuse the folders you already have
 
