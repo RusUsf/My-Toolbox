@@ -413,7 +413,7 @@ if ($agentLines -gt 35 -or $readmeLines -gt 110) {
 $linkDocs = @('./README.md', './AGENTS.md', './ROADMAP.md', './FUNDAMENTALS/README.md') +
     @(Get-ChildItem ./RECIPES -Filter *.md -File | Select-Object -ExpandProperty FullName) +
     @(Get-ChildItem ./TEMPLATES -Filter *.md -File | Select-Object -ExpandProperty FullName) +
-    @('./APIs/Gateway/README.md', './OBSERVABILITY/Grafana/README.md', './OBSERVABILITY/Grafana/CLI.md',
+    @('./APIs/Gateway/README.md', './APIs/OpenAPI/README.md', './OBSERVABILITY/Grafana/README.md', './OBSERVABILITY/Grafana/CLI.md',
         './OBSERVABILITY/Grafana/verification.md' | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf })
 $repoRoot = (Get-Location).Path
 $broken = foreach ($doc in $linkDocs) {

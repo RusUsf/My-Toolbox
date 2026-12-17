@@ -14,7 +14,7 @@ if (Test-Path ./UI/Playwright/package.json) {
     }
     $run = Get-Content $report -Raw | ConvertFrom-Json -Depth 100
     $stats = $run.stats
-    if ($code -or $run.errors.Count -or $stats.expected -lt 7 -or $stats.unexpected -ne 0 -or
+    if ($code -or $run.errors.Count -or $stats.expected -lt 13 -or $stats.unexpected -ne 0 -or
         $stats.skipped -ne 0 -or $stats.flaky -ne 0) {
         throw "Incomplete or failed Playwright suite. Review $report"
     }

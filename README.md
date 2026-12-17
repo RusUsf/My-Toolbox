@@ -33,6 +33,7 @@ Expect two events. The gateway took 125 ms and the API took 110 ms. [Investigate
 | Check a checkout for missing tools, runtimes and busy ports | [PowerShell preflight](FUNDAMENTALS/README.md#step-0--read-only-preflight) |
 | Set up my work terminal, shortcuts and optional Cursor launcher | [PowerShell 7 profile](RECIPES/pwsh-profile.md) |
 | Build, configure and test a collection from a spec or route | [Postman CLI home lab](APIs/Postman/README.md) |
+| Govern an OpenAPI contract and deliver Data API + BFF work in parallel | [Spec-first OpenAPI lab](APIs/OpenAPI/README.md) · [parallel delivery recipe](RECIPES/spec-first-parallel-delivery.md) |
 | Run the existing Hospital controllers through Postman | [Hospital lab, CLI and desktop](APIs/Postman/HospitalLab/README.md) |
 | Test a field in the browser and diagnose a failing response | [Standalone Playwright lab](UI/Playwright/README.md) |
 | Filter structured data and reuse the result | [PowerShell, JSON and HTTP](FUNDAMENTALS/README.md) |
@@ -56,7 +57,7 @@ pwsh -NoProfile -File ./tests/Test-Examples.ps1 -Suite Gateway
 pwsh -NoProfile -File ./tests/Test-Examples.ps1 -All
 ```
 
-The first command runs the fast `Core` suite: fixtures, the AGENTS.md and README.md line budgets and the `.ignore` search shield. `-Suite` runs only the named suite (`Core`, `Playwright`, `Docker`, `Gateway`, `Postman` or `HospitalLab`) while you iterate on one module. Inside pwsh it also takes a list such as `-Suite Gateway,Postman`. `-All` runs every suite where checked out. It reports absent labs as skipped and fails on missing dependencies for included labs. It never installs packages or browsers or publishes collections.
+The first command runs the fast `Core` suite: fixtures, the AGENTS.md and README.md line budgets and the `.ignore` search shield. `-Suite` runs only the named suite (`Core`, `OpenAPI`, `Playwright`, `Docker`, `Gateway`, `Postman` or `HospitalLab`) while you iterate on one module. Inside pwsh it also takes a list such as `-Suite Core,OpenAPI`. `-All` runs every suite where checked out. It reports absent labs as skipped and fails on missing dependencies for included labs. It never installs packages or browsers or publishes collections.
 
 Use synthetic data. Keep employer profiles, endpoints, proprietary contracts, raw logs and credentials outside this repository. Share selected reviewed examples with agents.
 

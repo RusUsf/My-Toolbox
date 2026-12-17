@@ -73,7 +73,7 @@ Stop the manual server with Ctrl+C before testing. Playwright owns the test serv
 node $pw test --config $config
 ```
 
-The [tests](tests/orders.spec.mjs) register waitForResponse before navigation to catch a fast response. They check the HTTP status and payload independently of the accessible heading, status and alert. The HTML document itself can load successfully while the API fails.
+The [tests](tests/orders.spec.mjs) register waitForResponse before navigation to catch a fast response. The [contract checks](tests/contract.spec.mjs) fetch `/api/openapi.json`, validate live wire responses, and wrap `page.route` fulfillment with the shared zero-dependency validator. A stale mock with a numeric `displayName` or missing `status` fails before it can create a false-positive UI result. The HTML document itself can load successfully while the API fails.
 
 | UI or DevTools | CLI or test equivalent | Evidence |
 | --- | --- | --- |
@@ -110,7 +110,7 @@ pwsh -NoProfile -File ./tests/Test-Examples.ps1 -All
 (Get-Content ./UI/Playwright/artifacts/normal/report.json -Raw | ConvertFrom-Json -Depth 100).stats
 ```
 
-The configured native JSON reporter writes alongside the list reporter. The combined runner checks process exit, report freshness, run errors and counters. Expect at least seven expected, zero unexpected, zero skipped and zero flaky. This includes synthetic discovery tests proving read-only POST opt-in, blocked mutations and zero credential/PII canary leakage. A focused run replaces the normal report. The diagnosis directory is separate.
+The configured native JSON reporter writes alongside the list reporter. The combined runner checks process exit, report freshness, run errors and counters. Expect at least 13 expected, zero unexpected, zero skipped and zero flaky. This includes live OpenAPI wire checks, schema-checked mocks, and synthetic discovery tests proving read-only POST opt-in, blocked mutations and zero credential/PII canary leakage. A focused run replaces the normal report. The diagnosis directory is separate.
 
 ## 7. Transfer
 
