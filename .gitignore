@@ -15,3 +15,4 @@
 # Disposable lab evidence (may contain environment metadata)
 **/output/
 **/artifacts/
+**/.playwright-cli/

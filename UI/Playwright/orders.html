@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Orders · Local lab</title>
+<style>
+  body { margin: 0; background: #eef3f7; color: #142942; font: 1rem/1.5 system-ui }
+  main { max-width: 40rem; margin: 6vh auto; padding: 2rem; background: white;
+         border-top: 4px solid #127465; box-shadow: 0 8px 30px #18385710 }
+  nav, form { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end }
+  form div { display: grid; font-size: .875rem }
+  a { color: #006653 }
+  h1 { margin: 1.5rem 0 1rem }
+  h2 { margin: 2rem 0 .5rem; font-size: 1.15rem }
+  table { width: 100%; margin: 1rem 0; border-collapse: collapse }
+  th, td { padding: .35rem .5rem; border-bottom: 1px solid #d5dfe8; text-align: left }
+  [role=alert] { color: #a22216 }
+</style>
+<main>
+  <nav aria-label="Examples">
+    <a href="/orders" aria-current="page">All orders</a>
+    <a href="/orders/order-7">Named order</a>
+    <a href="/orders/order-8">Unnamed order</a>
+  </nav>
+  <h1>Orders</h1>
+  <form id="filters" aria-label="Filter orders">
+    <div><label for="q">Search</label><input id="q" name="q" type="search"></div>
+    <div><label for="status">Status</label><select id="status" name="status">
+      <option value="">Any</option><option>ready</option><option>pending</option><option>archived</option>
+    </select></div>
+    <button>Apply filters</button>
+  </form>
+  <table aria-label="Order results">
+    <thead><tr><th scope="col">ID</th><th scope="col">Display name</th><th scope="col">Status</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <button id="next" type="button" disabled>Next page</button>
+  <p role="status">Loading…</p>
+  <p role="alert" hidden></p>
+  <h2 id="rename-title">Rename order-9</h2>
+  <form id="rename" aria-labelledby="rename-title">
+    <div><label for="display-name">Display name</label><input id="display-name" name="displayName" autocomplete="off"></div>
+    <button>Save name</button>
+  </form>
+</main>
+<script type="module">
+  const $ = selector => document.querySelector(selector);
+  const rows = $('tbody'), next = $('#next'), status = $('[role=status]'), alert = $('[role=alert]');
+  let filters = '', items = [], cursor = null, page = 1;
+
+  async function call(path, init) {
+    const response = await fetch(path, init);
+    const body = await response.json();
+    // application/problem+json carries a human-readable detail for the alert.
+    if (!response.ok) throw new Error(body.detail ?? 'HTTP ' + response.status);
+    return body;
+  }
+  function show(message) {
+    rows.replaceChildren(...items.map(order => {
+      const row = document.createElement('tr');
+      for (const value of [order.id, order.displayName ?? '(none)', order.status]) row.insertCell().textContent = value;
+      return row;
+    }));
+    alert.hidden = true;
+    status.textContent = message;
+  }
+  function fail(error) {
+    alert.textContent = error instanceof TypeError ? 'Cannot reach the API' : error.message;
+    alert.hidden = false;
+  }
+  async function load(nextCursor) {
+    const params = new URLSearchParams(filters);
+    if (nextCursor) params.set('cursor', nextCursor);
+    const query = String(params);
+    try {
+      const body = await call('/api/orders' + (query && '?' + query));
+      page = nextCursor ? page + 1 : 1;
+      ({ items, nextCursor: cursor } = body);
+      next.disabled = !cursor;
+      show(items.length ? `Page ${page} · ${items.length} order${items.length === 1 ? '' : 's'}` : 'No matching orders');
+    } catch (error) { fail(error); }
+  }
+
+  $('#filters').addEventListener('submit', event => {
+    event.preventDefault();
+    filters = String(new URLSearchParams([...new FormData(event.target)].filter(([, value]) => value.trim())));
+    load();
+  });
+  next.addEventListener('click', () => load(cursor));
+  $('#rename').addEventListener('submit', async event => {
+    event.preventDefault();
+    try {
+      const saved = await call('/api/orders/order-9', {
+        method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ displayName: $('#display-name').value })
+      });
+      items = items.map(order => order.id === saved.id ? saved : order);
+      show(`Saved ${saved.id} as ${saved.displayName ?? saved.id}`);
+    } catch (error) { fail(error); }
+  });
+  load();
+</script>
+</html>

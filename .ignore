@@ -6,3 +6,4 @@
 **/artifacts/
 **/test-results/
 **/TestResults/
+**/.playwright-cli/

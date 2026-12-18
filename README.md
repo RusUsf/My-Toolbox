@@ -35,7 +35,7 @@ Expect two events. The gateway took 125 ms and the API took 110 ms. [Investigate
 | Build, configure and test a collection from a spec or route | [Postman CLI home lab](APIs/Postman/README.md) |
 | Govern an OpenAPI contract and deliver Data API + BFF work in parallel | [Spec-first OpenAPI lab](APIs/OpenAPI/README.md) · [parallel delivery recipe](RECIPES/spec-first-parallel-delivery.md) |
 | Run the existing Hospital controllers through Postman | [Hospital lab, CLI and desktop](APIs/Postman/HospitalLab/README.md) |
-| Test a field in the browser and diagnose a failing response | [Standalone Playwright lab](UI/Playwright/README.md) |
+| Test a field or interactive flow in the browser and diagnose a failing response from the trace CLI | [Standalone Playwright lab](UI/Playwright/README.md) |
 | Filter structured data and reuse the result | [PowerShell, JSON and HTTP](FUNDAMENTALS/README.md) |
 | Inspect JWT claims and trace IdP-to-gateway trust or shaping | [OIDC + declarative gateway lab](APIs/Gateway/README.md) |
 | Investigate one request in a UI and a shell | [Request logs](OBSERVABILITY/Request-Logs/README.md) |
